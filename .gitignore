@@ -1,0 +1,24 @@
+# Large media files (will add smaller versions for demo)
+*.mp4
+*.mov
+*.avi
+*.wav
+*.mp3
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+.vscode/
+*.swp
+*.swo
+
+# Temporary files
+*.tmp
+*.temp
