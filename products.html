@@ -15,23 +15,289 @@
             <a href="index.html">Home</a> |
             <a href="products.html">Products</a> |
             <a href="contact.html">Contact</a> |
-            <a href="reviews.html">Reviews</a>
+            <a href="reviews.html">Reviews</a> |
+            <a href="signup.html">Sign Up</a>
         </nav>
         <hr>
     </header>
 
-    <main>
-        <h1>Our Products</h1>
-        <p>Discover our collection of Bold, Radiant, Elegant, and Modern fashion pieces.</p>
-        
-        <!-- Content will be added in next phase -->
-        
+    <main class="products-main">
+        <div class="products-container">
+            <!-- Sidebar Categories -->
+            <aside class="categories-sidebar">
+                <h2>Categories</h2>
+                <div class="category-filters">
+                    <button class="filter-btn active" data-category="all">All Products</button>
+                    <button class="filter-btn" data-category="women">Women's Collection</button>
+                    <button class="filter-btn" data-category="men">Men's Collection</button>
+                    <button class="filter-btn" data-category="accessories">Accessories</button>
+                    <button class="filter-btn" data-category="footwear">Footwear</button>
+                </div>
+                
+                <div class="subcategories">
+                    <h3>Women's Collection</h3>
+                    <ul>
+                        <li><a href="#" onclick="filterProducts('dresses')">Designer Dresses</a></li>
+                        <li><a href="#" onclick="filterProducts('jackets')">Premium Jackets</a></li>
+                        <li><a href="#" onclick="filterProducts('tops')">Elegant Tops</a></li>
+                    </ul>
+                    
+                    <h3>Men's Collection</h3>
+                    <ul>
+                        <li><a href="#" onclick="filterProducts('suits')">Formal Suits</a></li>
+                        <li><a href="#" onclick="filterProducts('casual')">Casual Wear</a></li>
+                        <li><a href="#" onclick="filterProducts('hoodies')">Hoodies</a></li>
+                        <li><a href="#" onclick="filterProducts('sports')">Sports Collection</a></li>
+                    </ul>
+                    
+                    <h3>Price Range</h3>
+                    <div class="price-filter">
+                        <div class="price-range-labels">
+                            <span class="min-price">₹1,000</span>
+                            <span class="max-price">₹20,000</span>
+                        </div>
+                        <input type="range" id="priceRange" min="1000" max="20000" value="20000" onchange="updatePriceFilter(this.value)" oninput="updatePriceDisplay(this.value)">
+                        <div class="price-display">
+                            <span class="price-label">Max Budget:</span>
+                            <span id="priceValue">₹20,000</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Products Area -->
+            <section class="products-content">
+                <div class="products-header">
+                    <h1>Our Fashion Collections</h1>
+                    <div class="view-options">
+                        <button class="view-toggle active" data-view="grid">Grid View</button>
+                        <button class="view-toggle" data-view="list">List View</button>
+                    </div>
+                </div>
+
+                <!-- Product Gallery -->
+                <div class="products-gallery" id="productsGallery">
+                    <!-- Women's Dresses -->
+                    <div class="product-card" data-category="women" data-subcategory="dresses" data-price="3999">
+                        <div class="product-image">
+                            <img src="Assets/images/dress1.jpg" alt="Elegant Evening Dress">
+                            <div class="product-badge">New</div>
+                        </div>
+                        <div class="product-info">
+                            <h3>Elegant Evening Dress</h3>
+                            <p class="product-category">Women's Wear</p>
+                            <div class="product-rating">⭐⭐⭐⭐⭐ (4.8)</div>
+                            <div class="product-price">₹3,999</div>
+                            <button class="add-to-cart" onclick="showProductDetails('Elegant Evening Dress')">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="women" data-subcategory="dresses" data-price="4499">
+                        <div class="product-image">
+                            <img src="Assets/images/dress2.jpg" alt="Casual Summer Dress">
+                            <div class="product-badge sale">Sale</div>
+                        </div>
+                        <div class="product-info">
+                            <h3>Casual Summer Dress</h3>
+                            <p class="product-category">Women's Wear</p>
+                            <div class="product-rating">⭐⭐⭐⭐ (4.6)</div>
+                            <div class="product-price">₹4,499 <span class="old-price">₹6,999</span></div>
+                            <button class="add-to-cart" onclick="showProductDetails('Casual Summer Dress')">View Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Women's Tops -->
+                    <div class="product-card" data-category="women" data-subcategory="tops" data-price="2499">
+                        <div class="product-image">
+                            <img src="Assets/images/top1.jpg" alt="Elegant Silk Top">
+                        </div>
+                        <div class="product-info">
+                            <h3>Elegant Silk Top</h3>
+                            <p class="product-category">Women's Wear</p>
+                            <div class="product-rating">⭐⭐⭐⭐ (4.3)</div>
+                            <div class="product-price">₹2,499</div>
+                            <button class="add-to-cart" onclick="showProductDetails('Elegant Silk Top')">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="women" data-subcategory="tops" data-price="2799">
+                        <div class="product-image">
+                            <img src="Assets/images/top2.jpg" alt="Designer Blouse">
+                            <div class="product-badge">Trending</div>
+                        </div>
+                        <div class="product-info">
+                            <h3>Designer Blouse</h3>
+                            <p class="product-category">Women's Wear</p>
+                            <div class="product-rating">⭐⭐⭐⭐⭐ (4.7)</div>
+                            <div class="product-price">₹2,799</div>
+                            <button class="add-to-cart" onclick="showProductDetails('Designer Blouse')">View Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Men's Jackets -->
+                    <div class="product-card" data-category="men" data-subcategory="jackets" data-price="3999">
+                        <div class="product-image">
+                            <img src="Assets/images/jacket1.jpg" alt="Premium Winter Jacket">
+                            <div class="product-badge sale">Sale</div>
+                        </div>
+                        <div class="product-info">
+                            <h3>Premium Winter Jacket</h3>
+                            <p class="product-category">Men's Outerwear</p>
+                            <div class="product-rating">⭐⭐⭐⭐⭐ (4.9)</div>
+                            <div class="product-price">₹3,999 <span class="old-price">₹5,999</span></div>
+                            <button class="add-to-cart" onclick="showProductDetails('Premium Winter Jacket')">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="men" data-subcategory="jackets" data-price="4299">
+                        <div class="product-image">
+                            <img src="Assets/images/jacket2.jpg" alt="Casual Denim Jacket">
+                        </div>
+                        <div class="product-info">
+                            <h3>Casual Denim Jacket</h3>
+                            <p class="product-category">Men's Outerwear</p>
+                            <div class="product-rating">⭐⭐⭐⭐ (4.4)</div>
+                            <div class="product-price">₹4,299</div>
+                            <button class="add-to-cart" onclick="showProductDetails('Casual Denim Jacket')">View Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Men's Suits -->
+                    <div class="product-card" data-category="men" data-subcategory="suits" data-price="7999">
+                        <div class="product-image">
+                            <img src="Assets/images/suit1.jpg" alt="Executive Formal Suit">
+                            <div class="product-badge premium">Premium</div>
+                        </div>
+                        <div class="product-info">
+                            <h3>Executive Formal Suit</h3>
+                            <p class="product-category">Men's Formal</p>
+                            <div class="product-rating">⭐⭐⭐⭐⭐ (4.9)</div>
+                            <div class="product-price">₹7,999</div>
+                            <button class="add-to-cart" onclick="showProductDetails('Executive Formal Suit')">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="men" data-subcategory="suits" data-price="6999">
+                        <div class="product-image">
+                            <img src="Assets/images/suit2.jpg" alt="Classic Business Suit">
+                        </div>
+                        <div class="product-info">
+                            <h3>Classic Business Suit</h3>
+                            <p class="product-category">Men's Formal</p>
+                            <div class="product-rating">⭐⭐⭐⭐ (4.6)</div>
+                            <div class="product-price">₹6,999</div>
+                            <button class="add-to-cart" onclick="showProductDetails('Classic Business Suit')">View Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Men's Hoodies -->
+                    <div class="product-card" data-category="men" data-subcategory="hoodies" data-price="2999">
+                        <div class="product-image">
+                            <img src="Assets/images/hoodie1.jpg" alt="Premium Cotton Hoodie">
+                            <div class="product-badge">Trending</div>
+                        </div>
+                        <div class="product-info">
+                            <h3>Premium Cotton Hoodie</h3>
+                            <p class="product-category">Men's Casual</p>
+                            <div class="product-rating">⭐⭐⭐⭐ (4.5)</div>
+                            <div class="product-price">₹2,999</div>
+                            <button class="add-to-cart" onclick="showProductDetails('Premium Cotton Hoodie')">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="men" data-subcategory="hoodies" data-price="3299">
+                        <div class="product-image">
+                            <img src="Assets/images/hoodie2.jpg" alt="Oversized Streetwear Hoodie">
+                            <div class="product-badge">New</div>
+                        </div>
+                        <div class="product-info">
+                            <h3>Oversized Streetwear Hoodie</h3>
+                            <p class="product-category">Men's Casual</p>
+                            <div class="product-rating">⭐⭐⭐⭐⭐ (4.8)</div>
+                            <div class="product-price">₹3,299</div>
+                            <button class="add-to-cart" onclick="showProductDetails('Oversized Streetwear Hoodie')">View Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Footwear - Sneakers -->
+                    <div class="product-card" data-category="footwear" data-subcategory="sneakers" data-price="2999">
+                        <div class="product-image">
+                            <img src="Assets/images/sneakers1.jpg" alt="Casual Sport Sneakers">
+                        </div>
+                        <div class="product-info">
+                            <h3>Casual Sport Sneakers</h3>
+                            <p class="product-category">Footwear</p>
+                            <div class="product-rating">⭐⭐⭐⭐ (4.2)</div>
+                            <div class="product-price">₹2,999</div>
+                            <button class="add-to-cart" onclick="showProductDetails('Casual Sport Sneakers')">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="footwear" data-subcategory="sneakers" data-price="3499">
+                        <div class="product-image">
+                            <img src="Assets/images/sneakers2.jpg" alt="Premium Running Shoes">
+                            <div class="product-badge">New</div>
+                        </div>
+                        <div class="product-info">
+                            <h3>Premium Running Shoes</h3>
+                            <p class="product-category">Footwear</p>
+                            <div class="product-rating">⭐⭐⭐⭐⭐ (4.7)</div>
+                            <div class="product-price">₹3,499</div>
+                            <button class="add-to-cart" onclick="showProductDetails('Premium Running Shoes')">View Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Accessories - Watches -->
+                    <div class="product-card" data-category="accessories" data-subcategory="watches" data-price="4999">
+                        <div class="product-image">
+                            <img src="Assets/images/watch1.jpg" alt="Luxury Fashion Watch">
+                            <div class="product-badge limited">Limited</div>
+                        </div>
+                        <div class="product-info">
+                            <h3>Luxury Fashion Watch</h3>
+                            <p class="product-category">Accessories</p>
+                            <div class="product-rating">⭐⭐⭐⭐⭐ (4.7)</div>
+                            <div class="product-price">₹4,999</div>
+                            <button class="add-to-cart" onclick="showProductDetails('Luxury Fashion Watch')">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="accessories" data-subcategory="watches" data-price="3999">
+                        <div class="product-image">
+                            <img src="Assets/images/watch2.jpg" alt="Smart Fitness Watch">
+                            <div class="product-badge">Trending</div>
+                        </div>
+                        <div class="product-info">
+                            <h3>Smart Fitness Watch</h3>
+                            <p class="product-category">Accessories</p>
+                            <div class="product-rating">⭐⭐⭐⭐ (4.5)</div>
+                            <div class="product-price">₹3,999</div>
+                            <button class="add-to-cart" onclick="showProductDetails('Smart Fitness Watch')">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Audio Section -->
+                <div class="media-section">
+                    <h2>BREM Store Ambiance</h2>
+                    <audio controls loop>
+                        <source src="Assets/audio/instore-music.mp3" type="audio/mpeg">
+                        <source src="Assets/audio/instore-music.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p>Experience the sophisticated ambiance of our store with our curated in-store music playlist.</p>
+                    <p class="audio-note"><em>💡 Tip: Play this while browsing for the authentic BREM Store shopping experience!</em></p>
+                </div>
+
+                <p><a href="index.html">← Back to Home</a></p>
+            </section>
+        </div>
     </main>
 
-    <hr>
     <footer>
         <p>&copy; 2025 BREM Store. All rights reserved.</p>
         <p>Contact us at: <a href="mailto:info@bremstore.com">info@bremstore.com</a></p>
     </footer>
+    <script src="script.js"></script>
 </body>
 </html>

@@ -1,0 +1,12 @@
+Placeholder for audio files.
+Add instore-music.mp3 and instore-music.ogg files here for the audio element to work properly.
+
+Suggested content: Sophisticated background music that creates an upscale shopping ambiance, 
+such as:
+- Soft jazz instrumentals
+- Ambient electronic music
+- Modern classical pieces
+- Chill-out lounge music
+
+The audio should enhance the luxury shopping experience and reflect BREM's 
+"Bold, Radiant, Elegant, Modern" brand identity.
